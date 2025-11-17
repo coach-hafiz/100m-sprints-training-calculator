@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>100m Sprint Training Pace Calculator</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card-bg: #111827;
+      --accent: #22c55e;
+      --accent-soft: rgba(34, 197, 94, 0.12);
+      --text-main: #e5e7eb;
+      --text-muted: #9ca3af;
+      --border-subtle: #1f2937;
+      --danger: #f97373;
+      --font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font);
+      background: radial-gradient(circle at top, #1f2937 0, #020617 60%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    h1 {
+      font-size: clamp(1.8rem, 3vw, 2.4rem);
+      margin: 0 0 4px;
+      letter-spacing: 0.03em;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 20px;
+    }
+
+    .shell {
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.9), rgba(2, 6, 23, 0.95));
+      border-radius: 18px;
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      box-shadow:
+        0 24px 45px rgba(15, 23, 42, 0.8),
+        0 0 0 1px rgba(15, 23, 42, 0.9);
+      padding: 20px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.4fr);
+      gap: 20px;
+    }
+
+    @media (max-width: 800px) {
+      .shell {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .panel {
+      background: radial-gradient(circle at top left, rgba(15, 118, 110, 0.16), transparent 60%);
+      border-radius: 14px;
+      padding: 16px 16px 18px;
+      border: 1px solid rgba(31, 41, 55, 0.9);
+    }
+
+    .panel--results {
+      background: radial-gradient(circle at top right, rgba(34, 197, 94, 0.16), transparent 60%);
+    }
+
+    .panel-title {
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      letter-spacing: 0.16em;
+      margin-bottom: 10px;
+    }
+
+    .field-group {
+      margin-bottom: 12px;
+    }
+
+    .field-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    label {
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .hint {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    input, select, button {
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+
+    input[type="number"],
+    select {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(12, 18, 33, 0.98);
+      color: var(--text-main);
+      outline: none;
+      transition: border-color 0.16s, box-shadow 0.16s, background 0.16s;
+    }
+
+    input[type="number"]:focus,
+    select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px rgba(34, 197, 94, 0.6);
+      background: #020617;
+    }
+
+    .inline-note {
+      font-size: 0.8rem;
+      color: var(--accent);
+      margin-top: 2px;
+    }
+
+    .btn-row {
+      margin-top: 8px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    button.primary {
+      border-radius: 999px;
+      border: none;
+      padding: 9px 18px;
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      color: #022c22;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 10px 25px rgba(22, 163, 74, 0.45);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s;
+    }
+
+    button.primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 26px rgba(22, 163, 74, 0.6);
+      filter: brightness(1.03);
+    }
+
+    button.primary:active {
+      transform: translateY(0);
+      box-shadow: 0 6px 18px rgba(22, 163, 74, 0.5);
+    }
+
+    .chip {
+      font-size: 0.75rem;
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      color: var(--text-muted);
+    }
+
+    .results-section {
+      display: grid;
+      gap: 10px;
+    }
+
+    .result-card {
+      border-radius: 12px;
+      border: 1px solid rgba(31, 41, 55, 0.9);
+      background: rgba(15, 23, 42, 0.9);
+      padding: 10px 12px;
+    }
+
+    .result-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 6px;
+      gap: 8px;
+    }
+
+    .result-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .result-tag {
+      font-size: 0.75rem;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(34, 197, 94, 0.4);
+    }
+
+    .result-main {
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+
+    .result-subtext {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .result-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    @media (max-width: 600px) {
+      .result-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .value-pill {
+      font-size: 0.85rem;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(55, 65, 81, 0.9);
+    }
+
+    .error {
+      color: var(--danger);
+      font-size: 0.8rem;
+      margin-top: 4px;
+    }
+
+    .muted-small {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>100m Sprint Training Pace Calculator</h1>
+      <p class="subtitle">
+        Enter your 100m race time, pick your training goal and rep distance.
+        The calculator will give you target rep times, rest intervals, and recommended total volume.
+      </p>
+    </header>
+
+    <main class="shell">
+      <!-- INPUT PANEL -->
+      <section class="panel">
+        <div class="panel-title">Inputs</div>
+
+        <div class="field-group">
+          <div class="field-label-row">
+            <label for="raceTime">100m race time (seconds)</label>
+            <span class="hint">e.g. 11.20</span>
+          </div>
+          <input type="number" id="raceTime" min="8" max="20" step="0.01" placeholder="Enter 100m time in seconds" />
+        </div>
+
+        <div class="field-group">
+          <div class="field-label-row">
+            <label for="goal">Training goal</label>
+            <span class="hint" id="goalHint"></span>
+          </div>
+          <select id="goal">
+            <option value="">Select training goal…</option>
+          </select>
+          <div class="inline-note muted-small" id="intensityInfo"></div>
+        </div>
+
+        <div class="field-group">
+          <div class="field-label-row">
+            <label for="repDistance">Rep distance (metres)</label>
+            <span class="hint" id="repRangeHint"></span>
+          </div>
+          <input type="number" id="repDistance" min="20" max="400" step="10" placeholder="e.g. 60" />
+          <div class="inline-note muted-small">
+            Must fall within the “Reps Distance” range for the selected goal.
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="primary" id="calcBtn">
+            ⚡ Calculate session
+          </button>
+          <span class="chip">Formula-based | 100m-specific</span>
+        </div>
+
+        <div id="error" class="error"></div>
+      </section>
+
+      <!-- RESULTS PANEL -->
+      <section class="panel panel--results">
+        <div class="panel-title">Outputs</div>
+        <div class="results-section" id="results">
+          <p class="muted-small">
+            Fill in the fields on the left and click <strong>“Calculate session”</strong> to see target pace,
+            rest intervals, and recommended reps for today’s workout.
+          </p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    // Configuration derived from your Excel sheet
+    const TRAINING_DATA = {
+      "Maximal Velocity": {
+        energySystem: "Anaerobic Alactic",
+        intensityRange: [95, 100],
+        repDistanceRange: [20, 60],
+        restPerSecRange: [60, 90], // seconds of rest per second of rep time
+        restBetweenSetsMinMax: [6, 8], // minutes
+        totalVolumeShort: [100, 600], // metres
+        totalVolumeLong: [300, 900],
+        restNextHiHours: 48
+      },
+      "Maximal Speed Endurance": {
+        energySystem: "Anaerobic Alactic",
+        intensityRange: [90, 100],
+        repDistanceRange: [50, 80],
+        restPerSecRange: [40, 60],
+        restBetweenSetsMinMax: [5, 10],
+        totalVolumeShort: [300, 800],
+        totalVolumeLong: [600, 1200],
+        restNextHiHours: 48
+      },
+      "Speed Endurance I": {
+        energySystem: "Anaerobic Glycolytic",
+        intensityRange: [90, 95],
+        repDistanceRange: [70, 90],
+        restPerSecRange: [30, 40],
+        restBetweenSetsMinMax: [3, 4],
+        totalVolumeShort: [300, 800],
+        totalVolumeLong: [600, 1200],
+        restNextHiHours: 48
+      },
+      "Speed Endurance II": {
+        energySystem: "Anaerobic Glycolytic",
+        // Note: Excel says 0–150 m, but formula assumes >=20m; we constrain to 20–150 here.
+        intensityRange: [90, 100],
+        repDistanceRange: [20, 150],
+        restPerSecRange: [20, 30],
+        restBetweenSetsMinMax: [6, 10],
+        totalVolumeShort: [300, 900],
+        totalVolumeLong: [400, 1000],
+        restNextHiHours: 48
+      },
+      "Special Endurance I": {
+        energySystem: "Anaerobic Glycolytic",
+        intensityRange: [90, 95],
+        repDistanceRange: [150, 300],
+        restPerSecRange: [40, 50],
+        restBetweenSetsMinMax: [12, 15],
+        totalVolumeShort: [300, 900],
+        totalVolumeLong: [300, 1200],
+        restNextHiHours: 48
+      }
+    };
+
+    // Populate dropdown
+    const goalSelect = document.getElementById("goal");
+    Object.keys(TRAINING_DATA).forEach(goal => {
+      const opt = document.createElement("option");
+      opt.value = goal;
+      opt.textContent = goal;
+      goalSelect.appendChild(opt);
+    });
+
+    const raceTimeInput = document.getElementById("raceTime");
+    const repDistanceInput = document.getElementById("repDistance");
+    const goalHint = document.getElementById("goalHint");
+    const repRangeHint = document.getElementById("repRangeHint");
+    const intensityInfo = document.getElementById("intensityInfo");
+    const errorBox = document.getElementById("error");
+    const resultsBox = document.getElementById("results");
+
+    function formatRange([min, max], unit = "", decimals = 0) {
+      const f = (x) => x.toFixed(decimals);
+      return `${f(min)}–${f(max)}${unit}`;
+    }
+
+    function updateHints() {
+      const goal = goalSelect.value;
+      if (!goal || !TRAINING_DATA[goal]) {
+        goalHint.textContent = "";
+        repRangeHint.textContent = "";
+        intensityInfo.textContent = "";
+        return;
+      }
+      const cfg = TRAINING_DATA[goal];
+      goalHint.textContent = cfg.energySystem;
+      repRangeHint.textContent = `${cfg.repDistanceRange[0]}–${cfg.repDistanceRange[1]} m`;
+      intensityInfo.textContent =
+        `Intensity range for this goal: ${cfg.intensityRange[0]}–${cfg.intensityRange[1]}% ` +
+        `| Rest per second between reps: ${cfg.restPerSecRange[0]}–${cfg.restPerSecRange[1]} s/s`;
+    }
+
+    goalSelect.addEventListener("change", updateHints);
+
+    // Core formula from your description
+    function calculateRepTime(raceTimeSec, repDistanceM, intensityPercent) {
+      // (0.00875 * raceTime * (repDistance - 20) + 0.3 * raceTime) * 100 / intensity%
+      return (0.00875 * raceTimeSec * (repDistanceM - 20) + 0.3 * raceTimeSec) * 100 / intensityPercent;
+    }
+
+    function calculate() {
+      errorBox.textContent = "";
+      const raceTime = parseFloat(raceTimeInput.value);
+      const repDistance = parseFloat(repDistanceInput.value);
+      const goal = goalSelect.value;
+
+      if (!raceTime || raceTime <= 0) {
+        errorBox.textContent = "Please enter a valid 100m race time.";
+        return;
+      }
+      if (!goal || !TRAINING_DATA[goal]) {
+        errorBox.textContent = "Please select a training goal.";
+        return;
+      }
+
+      const cfg = TRAINING_DATA[goal];
+      if (!repDistance || repDistance < cfg.repDistanceRange[0] || repDistance > cfg.repDistanceRange[1]) {
+        errorBox.textContent =
+          `Rep distance must be between ${cfg.repDistanceRange[0]} m and ${cfg.repDistanceRange[1]} m for ${goal}.`;
+        return;
+      }
+
+      // Intensities and rep times (low % = slower rep)
+      const [iMin, iMax] = cfg.intensityRange;
+      const repTimeAtLowIntensity = calculateRepTime(raceTime, repDistance, iMin);
+      const repTimeAtHighIntensity = calculateRepTime(raceTime, repDistance, iMax);
+
+      // Rest between reps = Rest per second * rep time (s)
+      const [restSecPerSecMin, restSecPerSecMax] = cfg.restPerSecRange;
+      const restRepLowIntensityMin = repTimeAtHighIntensity * restSecPerSecMin; // faster rep -> same ratio
+      const restRepLowIntensityMax = repTimeAtHighIntensity * restSecPerSecMax;
+      const restRepHighIntensityMin = repTimeAtLowIntensity * restSecPerSecMin; // slower rep
+      const restRepHighIntensityMax = repTimeAtLowIntensity * restSecPerSecMax;
+
+      // Rest between sets
+      const [restSetMin, restSetMax] = cfg.restBetweenSetsMinMax;
+
+      // Total volume (short sprints) -> recommended reps
+      const [volShortMin, volShortMax] = cfg.totalVolumeShort;
+      const repsMin = Math.floor(volShortMin / repDistance);
+      const repsMax = Math.floor(volShortMax / repDistance);
+
+      // Build result HTML
+      resultsBox.innerHTML = "";
+
+      // Target rep time card
+      const repCard = document.createElement("div");
+      repCard.className = "result-card";
+      repCard.innerHTML = `
+        <div class="result-header">
+          <div class="result-title">Target rep time (${repDistance} m)</div>
+          <span class="result-tag">${goal}</span>
+        </div>
+        <div class="result-grid">
+          <div>
+            <div class="result-main">
+              ${repTimeAtHighIntensity.toFixed(2)} s
+            </div>
+            <div class="result-subtext">
+              At <span class="value-pill">${iMax}%</span> intensity (fast end)
+            </div>
+          </div>
+          <div>
+            <div class="result-main">
+              ${repTimeAtLowIntensity.toFixed(2)} s
+            </div>
+            <div class="result-subtext">
+              At <span class="value-pill">${iMin}%</span> intensity (slower end)
+            </div>
+          </div>
+        </div>
+      `;
+      resultsBox.appendChild(repCard);
+
+      // Rest between reps card
+      const restRepsCard = document.createElement("div");
+      restRepsCard.className = "result-card";
+      restRepsCard.innerHTML = `
+        <div class="result-header">
+          <div class="result-title">Rest between reps</div>
+          <span class="result-tag">Quality focus</span>
+        </div>
+        <div class="result-grid">
+          <div>
+            <div class="result-main">
+              ${restRepLowIntensityMin.toFixed(0)}–${restRepLowIntensityMax.toFixed(0)} s
+            </div>
+            <div class="result-subtext">
+              If you’re closer to <span class="value-pill">${iMax}%</span> intensity<br/>
+              (rep time ≈ ${repTimeAtHighIntensity.toFixed(2)} s)
+            </div>
+          </div>
+          <div>
+            <div class="result-main">
+              ${restRepHighIntensityMin.toFixed(0)}–${restRepHighIntensityMax.toFixed(0)} s
+            </div>
+            <div class="result-subtext">
+              If you’re closer to <span class="value-pill">${iMin}%</span> intensity<br/>
+              (rep time ≈ ${repTimeAtLowIntensity.toFixed(2)} s)
+            </div>
+          </div>
+        </div>
+        <div class="result-subtext" style="margin-top:6px;">
+          Rest guideline: ${cfg.restPerSecRange[0]}–${cfg.restPerSecRange[1]} seconds of rest per 1 second of run.
+        </div>
+      `;
+      resultsBox.appendChild(restRepsCard);
+
+      // Rest between sets card
+      const restSetsCard = document.createElement("div");
+      restSetsCard.className = "result-card";
+      restSetsCard.innerHTML = `
+        <div class="result-header">
+          <div class="result-title">Rest between sets</div>
+          <span class="result-tag">Session structure</span>
+        </div>
+        <div class="result-main">
+          ${restSetMin.toFixed(0)}–${restSetMax.toFixed(0)} min
+        </div>
+        <div class="result-subtext">
+          Use longer rest for higher quality runs or if athletes are less well-conditioned.
+        </div>
+      `;
+      resultsBox.appendChild(restSetsCard);
+
+      // Recommended reps card
+      const repsCard = document.createElement("div");
+      repsCard.className = "result-card";
+      repsCard.innerHTML = `
+        <div class="result-header">
+          <div class="result-title">Recommended number of reps</div>
+          <span class="result-tag">Total Volume (Short Sprints)</span>
+        </div>
+        <div class="result-main">
+          ${repsMin}–${repsMax} reps of ${repDistance} m
+        </div>
+        <div class="result-subtext">
+          This keeps total short sprint volume between
+          <span class="value-pill">${volShortMin}–${volShortMax} m</span> for ${goal}.
+        </div>
+      `;
+      resultsBox.appendChild(repsCard);
+
+      // Rest until next high-intensity session card
+      const restNextCard = document.createElement("div");
+      restNextCard.className = "result-card";
+      restNextCard.innerHTML = `
+        <div class="result-header">
+          <div class="result-title">Rest until next high-intensity session</div>
+          <span class="result-tag">Recovery</span>
+        </div>
+        <div class="result-main">
+          ${cfg.restNextHiHours} hours
+        </div>
+        <div class="result-subtext">
+          Allow at least <span class="value-pill">${cfg.restNextHiHours} hours</span> before your next high-intensity sprint or SE session.
+        </div>
+      `;
+      resultsBox.appendChild(restNextCard);
+    }
+
+    document.getElementById("calcBtn").addEventListener("click", calculate);
+    updateHints();
+  </script>
+</body>
+</html>
