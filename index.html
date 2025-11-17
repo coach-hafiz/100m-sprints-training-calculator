@@ -6,14 +6,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <style>
     :root {
-      --bg: #0f172a;
-      --card-bg: #111827;
-      --accent: #22c55e;
-      --accent-soft: rgba(34, 197, 94, 0.12);
-      --text-main: #e5e7eb;
-      --text-muted: #9ca3af;
-      --border-subtle: #1f2937;
-      --danger: #f97373;
+      --bg: #f3f4f6;
+      --card-bg: #ffffff;
+      --accent: #16a34a;
+      --accent-soft: rgba(22, 163, 74, 0.08);
+      --text-main: #111827;
+      --text-muted: #6b7280;
+      --border-subtle: #e5e7eb;
+      --border-strong: #d1d5db;
+      --danger: #dc2626;
       --font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
 
@@ -24,7 +25,7 @@
     body {
       margin: 0;
       font-family: var(--font);
-      background: radial-gradient(circle at top, #1f2937 0, #020617 60%);
+      background: radial-gradient(circle at top, #e5e7eb 0, #f9fafb 60%);
       color: var(--text-main);
       min-height: 100vh;
       display: flex;
@@ -41,7 +42,7 @@
     h1 {
       font-size: clamp(1.8rem, 3vw, 2.4rem);
       margin: 0 0 4px;
-      letter-spacing: 0.03em;
+      letter-spacing: 0.02em;
     }
 
     .subtitle {
@@ -51,12 +52,12 @@
     }
 
     .shell {
-      background: linear-gradient(145deg, rgba(15, 23, 42, 0.9), rgba(2, 6, 23, 0.95));
+      background: #f9fafb;
       border-radius: 18px;
-      border: 1px solid rgba(148, 163, 184, 0.18);
+      border: 1px solid var(--border-subtle);
       box-shadow:
-        0 24px 45px rgba(15, 23, 42, 0.8),
-        0 0 0 1px rgba(15, 23, 42, 0.9);
+        0 18px 35px rgba(15, 23, 42, 0.06),
+        0 0 0 1px rgba(148, 163, 184, 0.15);
       padding: 20px;
       display: grid;
       grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.4fr);
@@ -70,18 +71,20 @@
     }
 
     .panel {
-      background: radial-gradient(circle at top left, rgba(15, 118, 110, 0.16), transparent 60%);
+      background: radial-gradient(circle at top left, rgba(59, 130, 246, 0.05), transparent 60%);
       border-radius: 14px;
       padding: 16px 16px 18px;
-      border: 1px solid rgba(31, 41, 55, 0.9);
+      border: 1px solid var(--border-subtle);
+      background-color: var(--card-bg);
     }
 
     .panel--results {
-      background: radial-gradient(circle at top right, rgba(34, 197, 94, 0.16), transparent 60%);
+      background: radial-gradient(circle at top right, rgba(22, 163, 74, 0.08), transparent 60%);
+      background-color: var(--card-bg);
     }
 
     .panel-title {
-      font-size: 0.95rem;
+      font-size: 0.9rem;
       text-transform: uppercase;
       color: var(--text-muted);
       letter-spacing: 0.16em;
@@ -120,8 +123,8 @@
       width: 100%;
       padding: 8px 10px;
       border-radius: 10px;
-      border: 1px solid var(--border-subtle);
-      background: rgba(12, 18, 33, 0.98);
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
       color: var(--text-main);
       outline: none;
       transition: border-color 0.16s, box-shadow 0.16s, background 0.16s;
@@ -130,8 +133,8 @@
     input[type="number"]:focus,
     select:focus {
       border-color: var(--accent);
-      box-shadow: 0 0 0 1px rgba(34, 197, 94, 0.6);
-      background: #020617;
+      box-shadow: 0 0 0 1px rgba(22, 163, 74, 0.4);
+      background: #f9fafb;
     }
 
     .inline-note {
@@ -145,6 +148,7 @@
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
+      align-items: center;
     }
 
     button.primary {
@@ -152,33 +156,34 @@
       border: none;
       padding: 9px 18px;
       background: linear-gradient(135deg, #22c55e, #16a34a);
-      color: #022c22;
+      color: #f0fdf4;
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      box-shadow: 0 10px 25px rgba(22, 163, 74, 0.45);
+      box-shadow: 0 10px 20px rgba(22, 163, 74, 0.35);
       transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s;
     }
 
     button.primary:hover {
       transform: translateY(-1px);
-      box-shadow: 0 14px 26px rgba(22, 163, 74, 0.6);
+      box-shadow: 0 14px 28px rgba(22, 163, 74, 0.45);
       filter: brightness(1.03);
     }
 
     button.primary:active {
       transform: translateY(0);
-      box-shadow: 0 6px 18px rgba(22, 163, 74, 0.5);
+      box-shadow: 0 6px 16px rgba(22, 163, 74, 0.4);
     }
 
     .chip {
       font-size: 0.75rem;
       padding: 3px 8px;
       border-radius: 999px;
-      border: 1px solid rgba(148, 163, 184, 0.4);
+      border: 1px solid var(--border-strong);
       color: var(--text-muted);
+      background: #f9fafb;
     }
 
     .results-section {
@@ -188,8 +193,8 @@
 
     .result-card {
       border-radius: 12px;
-      border: 1px solid rgba(31, 41, 55, 0.9);
-      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid var(--border-subtle);
+      background: #ffffff;
       padding: 10px 12px;
     }
 
@@ -212,7 +217,7 @@
       border-radius: 999px;
       background: var(--accent-soft);
       color: var(--accent);
-      border: 1px solid rgba(34, 197, 94, 0.4);
+      border: 1px solid rgba(22, 163, 74, 0.35);
     }
 
     .result-main {
@@ -243,8 +248,8 @@
       font-size: 0.85rem;
       padding: 2px 7px;
       border-radius: 999px;
-      background: rgba(15, 23, 42, 0.9);
-      border: 1px solid rgba(55, 65, 81, 0.9);
+      background: #f9fafb;
+      border: 1px solid var(--border-strong);
     }
 
     .error {
@@ -264,7 +269,7 @@
     <header>
       <h1>100m Sprint Training Pace Calculator</h1>
       <p class="subtitle">
-        Enter your 100m race time, pick your training goal and rep distance.
+        Enter your 100m race time, choose a training goal and rep distance.
         The calculator will give you target rep times, rest intervals, and recommended total volume.
       </p>
     </header>
@@ -308,7 +313,7 @@
           <button type="button" class="primary" id="calcBtn">
             ⚡ Calculate session
           </button>
-          <span class="chip">Formula-based | 100m-specific</span>
+          <span class="chip">Formula-based · 100m-specific</span>
         </div>
 
         <div id="error" class="error"></div>
@@ -328,7 +333,7 @@
   </div>
 
   <script>
-    // Configuration derived from your Excel sheet
+    // Configuration approximated from your Excel sheet
     const TRAINING_DATA = {
       "Maximal Velocity": {
         energySystem: "Anaerobic Alactic",
@@ -362,7 +367,6 @@
       },
       "Speed Endurance II": {
         energySystem: "Anaerobic Glycolytic",
-        // Note: Excel says 0–150 m, but formula assumes >=20m; we constrain to 20–150 here.
         intensityRange: [90, 100],
         repDistanceRange: [20, 150],
         restPerSecRange: [20, 30],
@@ -405,6 +409,17 @@
       return `${f(min)}–${f(max)}${unit}`;
     }
 
+    function formatSecondsSmart(seconds) {
+      const rounded = Math.round(seconds);
+      if (rounded < 60) {
+        return `${rounded} s`;
+      }
+      const m = Math.floor(rounded / 60);
+      const s = rounded % 60;
+      const sStr = s.toString().padStart(2, "0");
+      return `${m} min ${sStr} s`;
+    }
+
     function updateHints() {
       const goal = goalSelect.value;
       if (!goal || !TRAINING_DATA[goal]) {
@@ -417,8 +432,8 @@
       goalHint.textContent = cfg.energySystem;
       repRangeHint.textContent = `${cfg.repDistanceRange[0]}–${cfg.repDistanceRange[1]} m`;
       intensityInfo.textContent =
-        `Intensity range for this goal: ${cfg.intensityRange[0]}–${cfg.intensityRange[1]}% ` +
-        `| Rest per second between reps: ${cfg.restPerSecRange[0]}–${cfg.restPerSecRange[1]} s/s`;
+        `Intensity range for this goal: ${cfg.intensityRange[0]}–${cfg.intensityRange[1]}% · ` +
+        `Rest per second between reps: ${cfg.restPerSecRange[0]}–${cfg.restPerSecRange[1]} s/s`;
     }
 
     goalSelect.addEventListener("change", updateHints);
@@ -458,10 +473,14 @@
 
       // Rest between reps = Rest per second * rep time (s)
       const [restSecPerSecMin, restSecPerSecMax] = cfg.restPerSecRange;
-      const restRepLowIntensityMin = repTimeAtHighIntensity * restSecPerSecMin; // faster rep -> same ratio
-      const restRepLowIntensityMax = repTimeAtHighIntensity * restSecPerSecMax;
-      const restRepHighIntensityMin = repTimeAtLowIntensity * restSecPerSecMin; // slower rep
-      const restRepHighIntensityMax = repTimeAtLowIntensity * restSecPerSecMax;
+
+      // High intensity (iMax) rep → corresponding rest range
+      const restRepHighIntMinSec = repTimeAtHighIntensity * restSecPerSecMin;
+      const restRepHighIntMaxSec = repTimeAtHighIntensity * restSecPerSecMax;
+
+      // Low intensity (iMin) rep → corresponding rest range
+      const restRepLowIntMinSec = repTimeAtLowIntensity * restSecPerSecMin;
+      const restRepLowIntMaxSec = repTimeAtLowIntensity * restSecPerSecMax;
 
       // Rest between sets
       const [restSetMin, restSetMax] = cfg.restBetweenSetsMinMax;
@@ -514,7 +533,7 @@
         <div class="result-grid">
           <div>
             <div class="result-main">
-              ${restRepLowIntensityMin.toFixed(0)}–${restRepLowIntensityMax.toFixed(0)} s
+              ${formatSecondsSmart(restRepHighIntMinSec)} – ${formatSecondsSmart(restRepHighIntMaxSec)}
             </div>
             <div class="result-subtext">
               If you’re closer to <span class="value-pill">${iMax}%</span> intensity<br/>
@@ -523,7 +542,7 @@
           </div>
           <div>
             <div class="result-main">
-              ${restRepHighIntensityMin.toFixed(0)}–${restRepHighIntensityMax.toFixed(0)} s
+              ${formatSecondsSmart(restRepLowIntMinSec)} – ${formatSecondsSmart(restRepLowIntMaxSec)}
             </div>
             <div class="result-subtext">
               If you’re closer to <span class="value-pill">${iMin}%</span> intensity<br/>
@@ -589,7 +608,34 @@
       `;
       resultsBox.appendChild(restNextCard);
     }
+// Session Summary card
+const summaryCard = document.createElement("div");
+summaryCard.className = "result-card";
 
+summaryCard.innerHTML = `
+  <div class="result-header">
+    <div class="result-title">Session Summary</div>
+    <span class="result-tag">Auto-generated</span>
+  </div>
+  <div class="result-main" style="font-size: 0.95rem; line-height: 1.45;">
+    Run <strong>${repsMin}–${repsMax} reps</strong> of <strong>${repDistance} m</strong> at 
+    <strong>${iMin}–${iMax}% intensity</strong>.<br><br>
+
+    Target rep times: <strong>${repTimeAtHighIntensity.toFixed(2)}–${repTimeAtLowIntensity.toFixed(2)} s</strong>.<br>
+    Rest between reps: 
+    <strong>${formatSecondsSmart(restRepHighIntMinSec)} – 
+    ${formatSecondsSmart(restRepLowIntMaxSec)}</strong>.<br>
+    Rest between sets: <strong>${restSetMin}–${restSetMax} min</strong>.<br><br>
+
+    Total session volume target: <strong>${volShortMin}–${volShortMax} m</strong>.<br>
+    Rest at least <strong>${cfg.restNextHiHours} hours</strong> before the next high-intensity session.
+  </div>
+  <div class="result-subtext" style="margin-top: 8px;">
+    Copy and paste this summary into your training log.
+  </div>
+`;
+
+resultsBox.appendChild(summaryCard);
     document.getElementById("calcBtn").addEventListener("click", calculate);
     updateHints();
   </script>
