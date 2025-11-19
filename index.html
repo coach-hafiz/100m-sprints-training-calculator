@@ -9,12 +9,11 @@
       --bg: #f3f4f6;
       --card-bg: #ffffff;
       --accent: #16a34a;
-      --accent-soft: rgba(22, 163, 74, 0.08);
+      --accent-soft: rgba(22, 163, 74, 0.12);
       --text-main: #111827;
       --text-muted: #6b7280;
       --border-subtle: #e5e7eb;
-      --border-strong: #d1d5db;
-      --danger: #dc2626;
+      --danger: #b91c1c;
       --font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
 
@@ -25,7 +24,7 @@
     body {
       margin: 0;
       font-family: var(--font);
-      background: radial-gradient(circle at top, #e5e7eb 0, #f9fafb 60%);
+      background: var(--bg);
       color: var(--text-main);
       min-height: 100vh;
       display: flex;
@@ -42,7 +41,7 @@
     h1 {
       font-size: clamp(1.8rem, 3vw, 2.4rem);
       margin: 0 0 4px;
-      letter-spacing: 0.02em;
+      letter-spacing: 0.03em;
     }
 
     .subtitle {
@@ -52,12 +51,12 @@
     }
 
     .shell {
-      background: #f9fafb;
+      background: var(--card-bg);
       border-radius: 18px;
       border: 1px solid var(--border-subtle);
       box-shadow:
-        0 18px 35px rgba(15, 23, 42, 0.06),
-        0 0 0 1px rgba(148, 163, 184, 0.15);
+        0 12px 30px rgba(15, 23, 42, 0.08),
+        0 0 0 1px rgba(148, 163, 184, 0.18);
       padding: 20px;
       display: grid;
       grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.4fr);
@@ -71,20 +70,18 @@
     }
 
     .panel {
-      background: radial-gradient(circle at top left, rgba(59, 130, 246, 0.05), transparent 60%);
+      background: #f9fafb;
       border-radius: 14px;
       padding: 16px 16px 18px;
       border: 1px solid var(--border-subtle);
-      background-color: var(--card-bg);
     }
 
     .panel--results {
-      background: radial-gradient(circle at top right, rgba(22, 163, 74, 0.08), transparent 60%);
-      background-color: var(--card-bg);
+      background: #ffffff;
     }
 
     .panel-title {
-      font-size: 0.9rem;
+      font-size: 0.95rem;
       text-transform: uppercase;
       color: var(--text-muted);
       letter-spacing: 0.16em;
@@ -123,7 +120,7 @@
       width: 100%;
       padding: 8px 10px;
       border-radius: 10px;
-      border: 1px solid var(--border-strong);
+      border: 1px solid var(--border-subtle);
       background: #ffffff;
       color: var(--text-main);
       outline: none;
@@ -162,28 +159,28 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      box-shadow: 0 10px 20px rgba(22, 163, 74, 0.35);
+      box-shadow: 0 10px 18px rgba(22, 163, 74, 0.35);
       transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s;
     }
 
     button.primary:hover {
       transform: translateY(-1px);
-      box-shadow: 0 14px 28px rgba(22, 163, 74, 0.45);
+      box-shadow: 0 14px 26px rgba(22, 163, 74, 0.5);
       filter: brightness(1.03);
     }
 
     button.primary:active {
       transform: translateY(0);
-      box-shadow: 0 6px 16px rgba(22, 163, 74, 0.4);
+      box-shadow: 0 6px 14px rgba(22, 163, 74, 0.4);
     }
 
     .chip {
       font-size: 0.75rem;
       padding: 3px 8px;
       border-radius: 999px;
-      border: 1px solid var(--border-strong);
+      border: 1px solid rgba(148, 163, 184, 0.7);
       color: var(--text-muted);
-      background: #f9fafb;
+      background: #ffffff;
     }
 
     .results-section {
@@ -194,7 +191,7 @@
     .result-card {
       border-radius: 12px;
       border: 1px solid var(--border-subtle);
-      background: #ffffff;
+      background: #f9fafb;
       padding: 10px 12px;
     }
 
@@ -217,7 +214,7 @@
       border-radius: 999px;
       background: var(--accent-soft);
       color: var(--accent);
-      border: 1px solid rgba(22, 163, 74, 0.35);
+      border: 1px solid rgba(22, 163, 74, 0.4);
     }
 
     .result-main {
@@ -248,8 +245,8 @@
       font-size: 0.85rem;
       padding: 2px 7px;
       border-radius: 999px;
-      background: #f9fafb;
-      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      border: 1px solid var(--border-subtle);
     }
 
     .error {
@@ -269,8 +266,8 @@
     <header>
       <h1>100m Sprint Training Pace Calculator</h1>
       <p class="subtitle">
-        Enter your 100m race time, choose a training goal and rep distance.
-        The calculator will give you target rep times, rest intervals, and recommended total volume.
+        Enter a current or target 100&nbsp;m time, choose a training goal, and set your rep distance.
+        The calculator will generate target rep times, rest intervals, and recommended volume for sprint training.
       </p>
     </header>
 
@@ -313,7 +310,7 @@
           <button type="button" class="primary" id="calcBtn">
             ⚡ Calculate session
           </button>
-          <span class="chip">Formula-based · 100m-specific</span>
+          <span class="chip">Formula-based • 100m-specific</span>
         </div>
 
         <div id="error" class="error"></div>
@@ -324,8 +321,9 @@
         <div class="panel-title">Outputs</div>
         <div class="results-section" id="results">
           <p class="muted-small">
-            Fill in the fields on the left and click <strong>“Calculate session”</strong> to see target pace,
-            rest intervals, and recommended reps for today’s workout.
+            Fill in the fields on the left and click <strong>“Calculate session”</strong> to see:
+            target rep times, rest between reps and sets, recommended number of reps,
+            and how long to rest before your next high-intensity session.
           </p>
         </div>
       </section>
@@ -333,15 +331,15 @@
   </div>
 
   <script>
-    // Configuration approximated from your Excel sheet
+    // Training configuration
     const TRAINING_DATA = {
       "Maximal Velocity": {
         energySystem: "Anaerobic Alactic",
         intensityRange: [95, 100],
         repDistanceRange: [20, 60],
-        restPerSecRange: [60, 90], // seconds of rest per second of rep time
-        restBetweenSetsMinMax: [6, 8], // minutes
-        totalVolumeShort: [100, 600], // metres
+        restPerSecRange: [60, 90],
+        restBetweenSetsMinMax: [6, 8],
+        totalVolumeShort: [100, 600],
         totalVolumeLong: [300, 900],
         restNextHiHours: 48
       },
@@ -384,18 +382,31 @@
         totalVolumeShort: [300, 900],
         totalVolumeLong: [300, 1200],
         restNextHiHours: 48
+      },
+      "Intensive Tempo": {
+        energySystem: "Anaerobic Glycolytic / Aerobic",
+        intensityRange: [75, 85],
+        repDistanceRange: [80, 200],
+        restPerSecRange: [6, 10],
+        restBetweenSetsMinMax: [3, 5],
+        totalVolumeShort: [600, 2000],
+        totalVolumeLong: [800, 3000],
+        restNextHiHours: 24
+      },
+      "Extensive Tempo": {
+        energySystem: "Aerobic (tempo)",
+        intensityRange: [60, 70],
+        repDistanceRange: [100, 400],
+        restPerSecRange: [2, 3],
+        restBetweenSetsMinMax: [2, 3],
+        totalVolumeShort: [1000, 3000],
+        totalVolumeLong: [2000, 5000],
+        restNextHiHours: 24
       }
     };
 
-    // Populate dropdown
+    // DOM references
     const goalSelect = document.getElementById("goal");
-    Object.keys(TRAINING_DATA).forEach(goal => {
-      const opt = document.createElement("option");
-      opt.value = goal;
-      opt.textContent = goal;
-      goalSelect.appendChild(opt);
-    });
-
     const raceTimeInput = document.getElementById("raceTime");
     const repDistanceInput = document.getElementById("repDistance");
     const goalHint = document.getElementById("goalHint");
@@ -403,22 +414,15 @@
     const intensityInfo = document.getElementById("intensityInfo");
     const errorBox = document.getElementById("error");
     const resultsBox = document.getElementById("results");
+    const calcBtn = document.getElementById("calcBtn");
 
-    function formatRange([min, max], unit = "", decimals = 0) {
-      const f = (x) => x.toFixed(decimals);
-      return `${f(min)}–${f(max)}${unit}`;
-    }
-
-    function formatSecondsSmart(seconds) {
-      const rounded = Math.round(seconds);
-      if (rounded < 60) {
-        return `${rounded} s`;
-      }
-      const m = Math.floor(rounded / 60);
-      const s = rounded % 60;
-      const sStr = s.toString().padStart(2, "0");
-      return `${m} min ${sStr} s`;
-    }
+    // Populate dropdown
+    Object.keys(TRAINING_DATA).forEach(goal => {
+      const opt = document.createElement("option");
+      opt.value = goal;
+      opt.textContent = goal;
+      goalSelect.appendChild(opt);
+    });
 
     function updateHints() {
       const goal = goalSelect.value;
@@ -432,16 +436,30 @@
       goalHint.textContent = cfg.energySystem;
       repRangeHint.textContent = `${cfg.repDistanceRange[0]}–${cfg.repDistanceRange[1]} m`;
       intensityInfo.textContent =
-        `Intensity range for this goal: ${cfg.intensityRange[0]}–${cfg.intensityRange[1]}% · ` +
-        `Rest per second between reps: ${cfg.restPerSecRange[0]}–${cfg.restPerSecRange[1]} s/s`;
+        `Intensity range: ${cfg.intensityRange[0]}–${cfg.intensityRange[1]}%  |  ` +
+        `Rest per second between reps: ${cfg.restPerSecRange[0]}–${cfg.restPerSecRange[1]} s per 1 s of run.`;
     }
 
     goalSelect.addEventListener("change", updateHints);
 
-    // Core formula from your description
+    // Formula:
+    // repTime = (0.00875 * raceTime * (repDistance - 20) + 0.3 * raceTime) * 100 / intensity
     function calculateRepTime(raceTimeSec, repDistanceM, intensityPercent) {
-      // (0.00875 * raceTime * (repDistance - 20) + 0.3 * raceTime) * 100 / intensity%
       return (0.00875 * raceTimeSec * (repDistanceM - 20) + 0.3 * raceTimeSec) * 100 / intensityPercent;
+    }
+
+    // Format seconds nicely
+    function formatSecondsToMinSec(seconds) {
+      const s = Math.round(seconds);
+      if (s < 60) return `${s} s`;
+      const m = Math.floor(s / 60);
+      const rem = s % 60;
+      if (rem === 0) return `${m} min`;
+      return `${m} min ${rem} s`;
+    }
+
+    function formatSecondsRange(secMin, secMax) {
+      return `${formatSecondsToMinSec(secMin)} – ${formatSecondsToMinSec(secMax)}`;
     }
 
     function calculate() {
@@ -466,34 +484,36 @@
         return;
       }
 
-      // Intensities and rep times (low % = slower rep)
+      // Intensities and rep times
       const [iMin, iMax] = cfg.intensityRange;
       const repTimeAtLowIntensity = calculateRepTime(raceTime, repDistance, iMin);
       const repTimeAtHighIntensity = calculateRepTime(raceTime, repDistance, iMax);
 
-      // Rest between reps = Rest per second * rep time (s)
+      // Rest between reps
       const [restSecPerSecMin, restSecPerSecMax] = cfg.restPerSecRange;
-
-      // High intensity (iMax) rep → corresponding rest range
-      const restRepHighIntMinSec = repTimeAtHighIntensity * restSecPerSecMin;
-      const restRepHighIntMaxSec = repTimeAtHighIntensity * restSecPerSecMax;
-
-      // Low intensity (iMin) rep → corresponding rest range
-      const restRepLowIntMinSec = repTimeAtLowIntensity * restSecPerSecMin;
-      const restRepLowIntMaxSec = repTimeAtLowIntensity * restSecPerSecMax;
+      const restRepHighIntMin = repTimeAtHighIntensity * restSecPerSecMin;
+      const restRepHighIntMax = repTimeAtHighIntensity * restSecPerSecMax;
+      const restRepLowIntMin = repTimeAtLowIntensity * restSecPerSecMin;
+      const restRepLowIntMax = repTimeAtLowIntensity * restSecPerSecMax;
 
       // Rest between sets
       const [restSetMin, restSetMax] = cfg.restBetweenSetsMinMax;
 
-      // Total volume (short sprints) -> recommended reps
+      // Total volume (short) -> reps
       const [volShortMin, volShortMax] = cfg.totalVolumeShort;
-      const repsMin = Math.floor(volShortMin / repDistance);
-      const repsMax = Math.floor(volShortMax / repDistance);
+      const repsMin = Math.max(1, Math.floor(volShortMin / repDistance));
+      const repsMax = Math.max(repsMin, Math.floor(volShortMax / repDistance));
+
+      // For summary
+      const intensityMid = (iMin + iMax) / 2;
+      const restPerSecMid = (restSecPerSecMin + restSecPerSecMax) / 2;
+      const repTimeMid = calculateRepTime(raceTime, repDistance, intensityMid);
+      const restBetweenRepsMidSec = repTimeMid * restPerSecMid;
 
       // Build result HTML
       resultsBox.innerHTML = "";
 
-      // Target rep time card
+      // Target rep time
       const repCard = document.createElement("div");
       repCard.className = "result-card";
       repCard.innerHTML = `
@@ -507,7 +527,7 @@
               ${repTimeAtHighIntensity.toFixed(2)} s
             </div>
             <div class="result-subtext">
-              At <span class="value-pill">${iMax}%</span> intensity (fast end)
+              At <span class="value-pill">${iMax}%</span> intensity (faster end)
             </div>
           </div>
           <div>
@@ -522,7 +542,7 @@
       `;
       resultsBox.appendChild(repCard);
 
-      // Rest between reps card
+      // Rest between reps
       const restRepsCard = document.createElement("div");
       restRepsCard.className = "result-card";
       restRepsCard.innerHTML = `
@@ -533,30 +553,30 @@
         <div class="result-grid">
           <div>
             <div class="result-main">
-              ${formatSecondsSmart(restRepHighIntMinSec)} – ${formatSecondsSmart(restRepHighIntMaxSec)}
+              ${formatSecondsRange(restRepHighIntMin, restRepHighIntMax)}
             </div>
             <div class="result-subtext">
-              If you’re closer to <span class="value-pill">${iMax}%</span> intensity<br/>
-              (rep time ≈ ${repTimeAtHighIntensity.toFixed(2)} s)
+              If you’re closer to <span class="value-pill">${iMax}%</span> intensity
+              (rep ≈ ${repTimeAtHighIntensity.toFixed(2)} s)
             </div>
           </div>
           <div>
             <div class="result-main">
-              ${formatSecondsSmart(restRepLowIntMinSec)} – ${formatSecondsSmart(restRepLowIntMaxSec)}
+              ${formatSecondsRange(restRepLowIntMin, restRepLowIntMax)}
             </div>
             <div class="result-subtext">
-              If you’re closer to <span class="value-pill">${iMin}%</span> intensity<br/>
-              (rep time ≈ ${repTimeAtLowIntensity.toFixed(2)} s)
+              If you’re closer to <span class="value-pill">${iMin}%</span> intensity
+              (rep ≈ ${repTimeAtLowIntensity.toFixed(2)} s)
             </div>
           </div>
         </div>
         <div class="result-subtext" style="margin-top:6px;">
-          Rest guideline: ${cfg.restPerSecRange[0]}–${cfg.restPerSecRange[1]} seconds of rest per 1 second of run.
+          Rest guideline: ${cfg.restPerSecRange[0]}–${cfg.restPerSecRange[1]} seconds of rest for each 1 second of running.
         </div>
       `;
       resultsBox.appendChild(restRepsCard);
 
-      // Rest between sets card
+      // Rest between sets
       const restSetsCard = document.createElement("div");
       restSetsCard.className = "result-card";
       restSetsCard.innerHTML = `
@@ -568,12 +588,12 @@
           ${restSetMin.toFixed(0)}–${restSetMax.toFixed(0)} min
         </div>
         <div class="result-subtext">
-          Use longer rest for higher quality runs or if athletes are less well-conditioned.
+          Use the longer end of the range for very intense sets or when athletes are less conditioned.
         </div>
       `;
       resultsBox.appendChild(restSetsCard);
 
-      // Recommended reps card
+      // Recommended reps
       const repsCard = document.createElement("div");
       repsCard.className = "result-card";
       repsCard.innerHTML = `
@@ -591,7 +611,7 @@
       `;
       resultsBox.appendChild(repsCard);
 
-      // Rest until next high-intensity session card
+      // Rest until next HI session
       const restNextCard = document.createElement("div");
       restNextCard.className = "result-card";
       restNextCard.innerHTML = `
@@ -603,40 +623,35 @@
           ${cfg.restNextHiHours} hours
         </div>
         <div class="result-subtext">
-          Allow at least <span class="value-pill">${cfg.restNextHiHours} hours</span> before your next high-intensity sprint or SE session.
+          Allow at least <span class="value-pill">${cfg.restNextHiHours} hours</span> before your next
+          high-intensity sprint / special endurance session.
         </div>
       `;
       resultsBox.appendChild(restNextCard);
+
+      // Summary
+      const summaryCard = document.createElement("div");
+      summaryCard.className = "result-card";
+      summaryCard.innerHTML = `
+        <div class="result-header">
+          <div class="result-title">Session summary</div>
+          <span class="result-tag">Coach overview</span>
+        </div>
+        <div class="result-subtext">
+          For a <strong>${goal}</strong> session with a 100&nbsp;m time of
+          <strong>${raceTime.toFixed(2)} s</strong> and reps of <strong>${repDistance} m</strong>,
+          aim for rep times between <strong>${repTimeAtHighIntensity.toFixed(2)}–${repTimeAtLowIntensity.toFixed(2)} s</strong>.
+          Plan roughly <strong>${repsMin}–${repsMax} reps</strong> in total, resting about
+          <strong>${formatSecondsToMinSec(restBetweenRepsMidSec)}</strong> between reps and
+          <strong>${restSetMin.toFixed(0)}–${restSetMax.toFixed(0)} minutes</strong> between sets.
+          After this workout, give yourself at least
+          <strong>${cfg.restNextHiHours} hours</strong> before the next high-intensity session.
+        </div>
+      `;
+      resultsBox.appendChild(summaryCard);
     }
-// Session Summary card
-const summaryCard = document.createElement("div");
-summaryCard.className = "result-card";
 
-summaryCard.innerHTML = `
-  <div class="result-header">
-    <div class="result-title">Session Summary</div>
-    <span class="result-tag">Auto-generated</span>
-  </div>
-  <div class="result-main" style="font-size: 0.95rem; line-height: 1.45;">
-    Run <strong>${repsMin}–${repsMax} reps</strong> of <strong>${repDistance} m</strong> at 
-    <strong>${iMin}–${iMax}% intensity</strong>.<br><br>
-
-    Target rep times: <strong>${repTimeAtHighIntensity.toFixed(2)}–${repTimeAtLowIntensity.toFixed(2)} s</strong>.<br>
-    Rest between reps: 
-    <strong>${formatSecondsSmart(restRepHighIntMinSec)} – 
-    ${formatSecondsSmart(restRepLowIntMaxSec)}</strong>.<br>
-    Rest between sets: <strong>${restSetMin}–${restSetMax} min</strong>.<br><br>
-
-    Total session volume target: <strong>${volShortMin}–${volShortMax} m</strong>.<br>
-    Rest at least <strong>${cfg.restNextHiHours} hours</strong> before the next high-intensity session.
-  </div>
-  <div class="result-subtext" style="margin-top: 8px;">
-    Copy and paste this summary into your training log.
-  </div>
-`;
-
-resultsBox.appendChild(summaryCard);
-    document.getElementById("calcBtn").addEventListener("click", calculate);
+    calcBtn.addEventListener("click", calculate);
     updateHints();
   </script>
 </body>
